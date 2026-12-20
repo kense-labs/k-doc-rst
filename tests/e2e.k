@@ -11,5 +11,14 @@ fn main() {
     let rc_s = doc_rst::parse_sections("LongTitle\n===\n", doc);
     assert(rc_s == 1 && doc_rst::rst_diagnostic(rc_s) == "underline_too_short");
     assert(doc.count == 2);
+
+    // CRLF, tilde level-3, mixed underline, orphan underline & diagnostics
+    var d2 = doc_rst::RstDoc { .. };
+    assert(doc_rst::parse_sections("Sub\r\n~~~\r\n", d2) == 0 && d2.count == 1 && d2.sections[0].level == 3);
+    assert(doc_rst::parse_sections("Title\n=-=\n", d2) == 2);
+    assert(doc_rst::parse_sections("===\n", d2) == 3);
+    assert(doc_rst::rst_diagnostic(0) == "ok");
+    assert(doc_rst::rst_diagnostic(2) == "mixed_underline_chars");
+    assert(doc_rst::rst_diagnostic(3) == "orphan_underline");
     print("E2E OK");
 }
