@@ -1,6 +1,6 @@
 # k-doc-rst
 
-K0256 · 结构化文本 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0256 · 结构化文本 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 reStructuredText 章节下划线解析（===/---/~~~），校验下划线字符一致且长度不少于标题长度。
 
@@ -11,7 +11,7 @@ reStructuredText 章节下划线解析（===/---/~~~），校验下划线字符�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import doc_rst;`：
 
 ```sh
-k add kense-labs/k-doc-rst --version "^0.1.0"
+k add kense-labs/k-doc-rst --version "^0.1.1"
 k lock
 k audit
 ```
