@@ -1,4 +1,4 @@
-namespace core;
+namespace doc_rst_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace doc_rst;
 
 import std;
-import .internal.core;
+import .internal.doc_rst_core;
 
 struct Section {
     title: u8[..63] = "",
@@ -35,7 +35,7 @@ fn parse_sections(src: const u8[:], out: RstDoc&) -> i64 {
         if line.len > 0 && line[line.len - 1] == 13 {
             line = line[..line.len - 1];
         }
-        let lvl = core::is_adorn_line(line);
+        let lvl = doc_rst_core::is_adorn_line(line);
         if lvl < 0 {
             return 2;
         }
