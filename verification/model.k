@@ -33,4 +33,16 @@ fn main() {
             }
         }
     }
+    let sample = "Intro\n=====\n\nSub\n---\n";
+    var d_api = doc_rst::RstDoc { .. };
+    let rc_api = doc_rst::parse_sections(sample, d_api);
+    var fmt = str("");
+    doc_rst::format_section("Intro", 1, fmt);
+    let post_api = rc_api == 0
+        && doc_rst::find_section(d_api, "Sub") == 1
+        && doc_rst::count_by_level(d_api, 1) == 1
+        && doc_rst::max_level(d_api) == 2
+        && doc_rst::is_valid_rst(sample)
+        && fmt == "Intro\n=====\n";
+    law(idx, true, rc_api == 0, post_api);
 }

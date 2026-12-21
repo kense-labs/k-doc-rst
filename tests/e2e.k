@@ -20,5 +20,13 @@ fn main() {
     assert(doc_rst::rst_diagnostic(0) == "ok");
     assert(doc_rst::rst_diagnostic(2) == "mixed_underline_chars");
     assert(doc_rst::rst_diagnostic(3) == "orphan_underline");
+    assert(doc_rst::find_section(doc, "Details") == 1);
+    assert(doc_rst::find_section(doc, "Missing") == -1);
+    assert(doc_rst::count_by_level(doc, 1) == 1 && doc_rst::count_by_level(doc, 2) == 1);
+    assert(doc_rst::max_level(doc) == 2);
+    assert(doc_rst::is_valid_rst("Intro\n=====\n") && !doc_rst::is_valid_rst("Long\n==\n"));
+    var fmt = str("");
+    doc_rst::format_section("Intro", 1, fmt);
+    assert(fmt == "Intro\n=====\n");
     print("E2E OK");
 }

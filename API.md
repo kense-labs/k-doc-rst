@@ -3,8 +3,13 @@
 建议导入名为 `doc_rst`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_sections(input, options) -> Result
-rst_diagnostic(error) -> Diagnostic
+parse_sections(src, out) -> i64
+find_section(doc, title) -> i64
+count_by_level(doc, level) -> i64
+max_level(doc) -> i64
+is_valid_rst(src) -> bool
+format_section(title, level, out) -> void
+rst_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

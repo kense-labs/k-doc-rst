@@ -13,7 +13,7 @@ struct RstDoc {
     count:    i64         = 0,
 }
 
-fn rst_diagnostic(rc: i64) -> const u8[:] {
+inline fn rst_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 {
         return "ok";
     }
@@ -61,6 +61,53 @@ fn parse_sections(src: const u8[:], out: RstDoc&) -> i64 {
             prev = "";
         }
     }
-    out = next;
+    for i in next.count {
+        out.sections[i & 15] = next.sections[i & 15];
+    }
+    out.count = next.count;
     return 0;
+}
+
+inline fn find_section(doc: RstDoc&, title: const u8[:]) -> i64 {
+    for i in doc.count {
+        if doc.sections[i & 15].title[..] == title {
+            return i;
+        }
+    }
+    return -1;
+}
+
+inline fn count_by_level(doc: RstDoc&, level: i64) -> i64 {
+    var n: i64 = 0;
+    for i in doc.count {
+        if doc.sections[i & 15].level == level {
+            n += 1;
+        }
+    }
+    return n;
+}
+
+inline fn max_level(doc: RstDoc&) -> i64 {
+    var m: i64 = 0;
+    for i in doc.count {
+        let lvl = doc.sections[i & 15].level;
+        if lvl > m { m = lvl; }
+    }
+    return m;
+}
+
+inline fn is_valid_rst(src: const u8[:]) -> bool {
+    var doc = RstDoc { .. };
+    return parse_sections(src, doc) == 0;
+}
+
+fn format_section(title: const u8[:], level: i64, out: u8[>..]&) {
+    out.clear();
+    out.append(title);
+    out.push(10);
+    let ch: u8 = if level == 1 { 61 } else if level == 2 { 45 } else { 126 };
+    for _ in title.len {
+        out.push(ch);
+    }
+    out.push(10);
 }
