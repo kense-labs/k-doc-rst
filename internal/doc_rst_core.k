@@ -2,7 +2,7 @@ namespace doc_rst_core;
 
 import std;
 
-fn adorn_level(b: u8) -> i64 {
+inline fn adorn_level(b: u8) -> i64 {
     if b == 61 {
         return 1;
     }
@@ -15,7 +15,7 @@ fn adorn_level(b: u8) -> i64 {
     return 0;
 }
 
-fn is_adorn_line(s: const u8[:]) -> i64 {
+inline fn is_adorn_line(s: const u8[:]) -> i64 {
     if s.len == 0 {
         return 0;
     }

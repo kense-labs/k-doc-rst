@@ -48,7 +48,7 @@ fn parse_sections(src: const u8[:], out: RstDoc&) -> i64 {
                 return 1;
             }
             if next.count < 16 {
-                next.sections[next.count] = Section { title: prev[..], level: lvl };
+                next.sections[(next.count) & 15] = Section { title: prev[..], level: lvl };
                 next.count += 1;
             }
             has_prev = false;
