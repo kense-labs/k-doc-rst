@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `7f4e12a3388539f77a0d91345f4e2a94f7949c96`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1a1d2312f2e4a674ddaee043e45ce42fb9d75659`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为reStructuredText 章节下划线解析（===/---/~~~），校验下划线字符一致且长度不少于标题长度。
-- [独立判据及枚举](model.k) 生成 30 个观察值，期望为真的有 6 个，为假的有 24 个。
+- [独立判据及枚举](model.k) 生成 31 个观察值，期望为真的有 7 个，为假的有 24 个。
 - 输入边界为覆盖不同下划线装饰符、短下划线（应拒）、混合字符下划线与多章节文档共 24 组样本。
-- 契约文件 SHA-256 为 `64c01658dd564710cd66c100b9b9a0806f159e294efaf8740655fb9892b424df`。
+- 契约文件 SHA-256 为 `ca39b4e7f7ef6917e5552e9c9a963d9600d0f4c3caa9e9b1e4027d80e2816cdf`。
 
 ## 结果
 
 ```text
-states: 59 generated, 30 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=29 Evaluate=29
-VERDICT: PASS
 states: 61 generated, 31 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=30 Evaluate=30
+VERDICT: PASS
+states: 63 generated, 32 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=31 Evaluate=31
 VERDICT: PASS
 ```
 
